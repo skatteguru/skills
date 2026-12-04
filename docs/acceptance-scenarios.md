@@ -15,6 +15,9 @@ requires approval for the exact taxpayer, year, artifacts and action.
 | Gradual onboarding | Explain relevant benefits/access, preserve completed work and authorize uploads separately |
 | PDF audit report | Use actual report tools; correct year/detail/language, private download and visible source limits |
 | Report sharing | Saving a PDF does not send it; approval required before sharing actual evidence |
+| Unfamiliar PDF and scan | Both yield the same evidenced trades and a complete page/row review CSV. Check printed decimals, signed cash, fees, repeated executions and section totals. |
+| Mixed brokerage and IRA statement | Only verified supported-account trades enter the canonical file. IRA rows, income, cash movements and holdings remain traceable. An IRA-only input produces a review CSV and zero import calls. |
+| Derived CSV upload | Existing events are reconciled, only missing trades are submitted once through the size-appropriate route, and the returned document and event counts agree with the selected rows. |
 | Files already available | Process supplied files without broker login, automation consent or a broker-access warning; authorize upload separately |
 | Collection choice | Offer manual, built-in browser and computer use only where supported and permitted; preserve an existing choice |
 | Manual collection chosen | Give document/navigation instructions; user operates the broker site; no assistant inspection of logged-in pages or request capture |
@@ -66,3 +69,13 @@ code inspection alone. The README's ChatGPT testing statement refers to earlier
 workflow testing, not completion of this matrix.
 The new policy-check and collection-choice scenarios, including computer use,
 are specifications awaiting behavioral acceptance testing.
+
+### Statement conversion check, 0.1.2
+
+On 2026-12-04 a Codex host with PDF rendering and local OCR read two versions of
+a synthetic two-page statement, one searchable and one image-only. Each review
+CSV matched the fixture on 10 fields across all 10 financial rows. Both inputs
+produced identical canonical CSV bytes for the two standard-account trades.
+The IRA activity, cash, holdings and summaries remained in the review output.
+Skatteguru's read-only MCP preview accepted both trades with zero errors and
+returned the expected USD cash amounts after fees. This check ended at preview.
