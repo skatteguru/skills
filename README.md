@@ -18,7 +18,7 @@ npx skills add skatteguru/skills --skill swedish-k4-tax
 
 Choose your agent if prompted. This installs the complete skill, including its
 references, examples and bundled Python scripts. Project installation was verified
-with `skills` 1.9.0 and Codex: all 26 files matched the source, and both downloader
+with `skills` 1.9.0 and Codex: all installed files matched the source, and both downloader
 entry points ran successfully with `--help`. This checks installation, not a live
 tax workflow.
 
@@ -50,6 +50,11 @@ You do not need to mention Skatteguru or the skill name:
 
 > I have many broker statements for 2025. Help me review my K4 calculation and save
 > the SRU files and a PDF audit report. Submit to Skatteverket only after I approve.
+
+> Extract this scanned brokerage statement into CSV, show which rows Skatteguru can
+> import, and upload the verified trades to my connected account.
+
+See the [statement extraction workflow](skills/swedish-k4-tax/references/statement-pdf.md) for PDF and OCR support and the limits of the trade format.
 
 You can also invoke `$swedish-k4-tax` explicitly if your host supports it.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Convert searchable and scanned brokerage statements to a complete review CSV. Reconcile source rows, account types and fees before importing supported trades through Skatteguru MCP.
+
 ## 0.1.1
 
 - Offer manual downloads, built-in browsing or computer use where supported,
