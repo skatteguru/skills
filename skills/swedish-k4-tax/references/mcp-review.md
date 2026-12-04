@@ -44,6 +44,8 @@ Quota/access errors should present the returned upgrade link for user action.
 Recheck confirmed access after payment; do not make purchases or infer success
 from a checkout redirect. No bundled transfer helper exists in this release.
 
+For an unfamiliar statement or missing PDF trades, use [statement extraction](statement-pdf.md) to prepare and reconcile the derived rows.
+
 ## Small inline canonical CSV
 
 For CSV text up to the live inline limit (currently 8,000 UTF-8 bytes), read
