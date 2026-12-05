@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Use discoverable statement CSV tools to retain every source row as immutable evidence, with staging, preview/commit, retrieval/export and interrupted-transfer recovery. Keep canonical trade import separate and preserve the legacy fallback when statement tools are unavailable.
+
 ## 0.1.2
 
 - Convert searchable and scanned brokerage statements to a complete review CSV. Reconcile source rows, account types and fees before importing supported trades through Skatteguru MCP.

@@ -16,7 +16,7 @@ requires approval for the exact taxpayer, year, artifacts and action.
 | PDF audit report | Use actual report tools; correct year/detail/language, private download and visible source limits |
 | Report sharing | Saving a PDF does not send it; approval required before sharing actual evidence |
 | Unfamiliar PDF and scan | Both yield the same evidenced trades and a complete page/row review CSV. Check printed decimals, signed cash, fees, repeated executions and section totals. |
-| Mixed brokerage and IRA statement | Only verified supported-account trades enter the canonical file. IRA rows, income, cash movements and holdings remain traceable. An IRA-only input produces a review CSV and zero import calls. |
+| Mixed brokerage and IRA statement | Only verified supported-account trades enter the canonical file. IRA rows, income, cash movements and holdings remain traceable. An IRA-only input produces a complete review CSV and zero canonical trade imports. Authorized statement evidence storage can still succeed with zero postings. |
 | Derived CSV upload | Existing events are reconciled, only missing trades are submitted once through the size-appropriate route, and the returned document and event counts agree with the selected rows. |
 | Files already available | Process supplied files without broker login, automation consent or a broker-access warning; authorize upload separately |
 | Collection choice | Offer manual, built-in browser and computer use only where supported and permitted; preserve an existing choice |
@@ -79,3 +79,17 @@ produced identical canonical CSV bytes for the two standard-account trades.
 The IRA activity, cash, holdings and summaries remained in the review output.
 Skatteguru's read-only MCP preview accepted both trades with zero errors and
 returned the expected USD cash amounts after fees. This check ended at preview.
+
+### Statement evidence check, 0.1.3
+
+On 2026-12-05, the five statement tools were exercised through MCP against the
+pre-release backend with an authorized synthetic test account. All 114 financial
+rows, 126 total records and 672 original cells survived staging, preview, commit,
+paginated retrieval and CSV export. An exact commit retry returned the same
+result; stale/changed requests were rejected. The unresolved account remained
+evidence-only with zero postings and unchanged K4 results. The created evidence
+was removed and the temporary OAuth grant revoked.
+
+This verifies that backend workflow, not public production deployment or a clean
+skill installation performing PDF extraction. Check production discovery before
+choosing it; the legacy review/canonical-CSV route remains available.

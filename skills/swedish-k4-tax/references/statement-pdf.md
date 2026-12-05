@@ -1,8 +1,8 @@
 # Convert a brokerage statement to CSV
 
 Use this route for an unfamiliar PDF, a scan or an original upload with missing
-events. The host reads the PDF. Skatteguru MCP can preview and import the
-resulting trades. A user who only wants CSV can stop before connecting an account.
+events. The host reads the PDF. When the connected server exposes the statement tools, Skatteguru MCP can retain
+the complete extraction as evidence. Supported trade imports use a separate route. A user who only wants CSV can stop before connecting an account.
 
 ## Extract the full statement
 
@@ -34,7 +34,34 @@ resulting trades. A user who only wants CSV can stop before connecting an accoun
    value and flag the row. Preserve repeated genuine trades even when values
    match. Two renderings of the same statement describe the same activity.
 
-## Select the rows Skatteguru can import
+## Store the complete statement as evidence
+
+Discover the live tool catalog with the user's granted scopes. If
+`prepare_statement_upload`, `preview_statement_import`, `commit_statement_import`,
+`get_statement_revision` and `export_statement_csv` are available, use
+[Statement CSV v1](statement-csv-v1.md) for the complete review CSV. Keep every
+financial row, original cell and account label. Put review dispositions and reasons
+in row notes; keep tax decisions outside this evidence format. Follow the workflow in
+[MCP review](mcp-review.md#statement-evidence-csv).
+
+An evidence commit stores holdings, trades, income, distributions and totals with
+**zero ledger postings**. All accounts remain unresolved and `filing_ready` is
+false, including a clearly labelled taxable account. A printed IRA heading is an
+account fact, not a Swedish tax decision. Supplied locators remain agent-supplied.
+Link `original_file_id` only when the user has authorized access to that original.
+Accepting evidence does not apply or repair economic transactions.
+
+If the tools are absent, check whether read/upload permissions are missing. Where
+this server lacks the capability, deliver the complete local review CSV and use
+the legacy trade route below for separately authorized, eligible rows. Do not
+claim the complete statement was retained in Skatteguru from a trade upload alone.
+If the host cannot send a signed PUT, deliver the CSV and explain the transfer
+capability needed; preparation alone does not upload it.
+
+## Select rows for a separate financial import
+
+Use this step when the user wants financial events imported and account treatment
+is supported. Statement evidence commits themselves create no events.
 
 Start from [Canonical CSV v1](canonical-csv-v1.md) and its examples. Emit one
 row per verified, supported purchase or sale. Use the actual trade date, symbol,
@@ -65,7 +92,8 @@ its review row, e.g. in the supported Description column or a local crosswalk.
   amounts and repeated executions. Export the requested verified CSV for the
   user, but import only reconciled, missing trades. Resolve uncertain overlap
   before writing those rows. When nothing qualifies, deliver the review CSV
-  and counts with the reason; skip the import.
+  and counts with the reason; skip the canonical trade import. An authorized
+  evidence-only statement import can still retain the complete statement.
 
 ## Deliver and verify
 
@@ -74,7 +102,8 @@ CSV with the v1 preamble. State how many source rows were reviewed, how many
 trades are in the file, and what was excluded or unresolved. Keep the original
 document available as evidence.
 
-For an authorized upload to the connected account, follow [MCP review](mcp-review.md).
+For a complete evidence upload, use the statement workflow above. For a separate,
+authorized canonical trade import, follow [MCP review](mcp-review.md).
 For inline-sized CSV, preview the exact content and compare the reported trade
 count and available sample fields with the selected source rows. Correct any
 discrepancies before importing the identical bytes. Larger CSV uses the prepared

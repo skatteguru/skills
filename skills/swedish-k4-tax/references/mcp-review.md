@@ -46,6 +46,56 @@ from a checkout redirect. No bundled transfer helper exists in this release.
 
 For an unfamiliar statement or missing PDF trades, use [statement extraction](statement-pdf.md) to prepare and reconcile the derived rows.
 
+## Statement evidence CSV
+
+Use this path only when live discovery exposes the statement tools and the user
+has authorized retaining the statement in their account. Read
+[Statement CSV v1](statement-csv-v1.md). It is a different contract from the
+canonical trade CSV. It preserves the entire statement and creates no ledger
+postings. Missing tools can reflect server availability or missing permissions;
+ask for the required `documents:upload` and `documents:read` rights where relevant.
+
+For an existing statement, read access and the retrieval/export tools are enough.
+Use its saved file ID and revision, or inspect the owned document context's
+`statementEvidence.revision` metadata. Fetch and export that revision directly;
+no new preview, upload or commit is needed for a read-only request.
+
+1. Prepare UTF-8 statement CSV with the exact version preamble, all source rows,
+   original cells and source order. Inline `content` is limited to 8,000 UTF-8
+   bytes. Larger files, up to 2 MiB, use `prepare_statement_upload` with a stable
+   staging UUID, lowercase SHA-256 and exact byte size. Send those same bytes by
+   the returned PUT and every returned header, then use its `staging_id`.
+   Statement staging uses this tool; ordinary broker uploads use
+   `prepare_document_upload`. Keep storage URLs private and send no OAuth token
+   or broker cookies to them.
+2. Call `preview_statement_import` with exactly one of `content` or `staging_id`.
+   An optional `original_file_id` requires read access and ownership of the source.
+   Compare role/row counts, supplied-page processing, printed-page gaps, unresolved
+   accounts and zero proposed postings with the source inventory. Resolve
+   extraction discrepancies before accepting a new preview. The preview lasts
+   15 minutes; the staging descriptor lasts one hour.
+3. For the authorized evidence import, call `commit_statement_import` with the
+   exact `preview_id`, `revision`, a stable `idempotency_key`, and `confirmed: true`.
+   Save the returned file ID and revision. Verify `postings: 0`, unresolved accounts
+   and `filing_ready: false`. These are successful evidence-only results.
+4. After an uncertain commit, retry the same key and arguments. A successful
+   commit remains retryable after preview expiry. `statement_preview_expired`
+   requires a new preview; `statement_staging_expired` requires a new staging ID
+   and transfer. An idempotency conflict needs reconciliation, not a changed key
+   to force the same request through. Use a new key for an intentional new preview.
+5. Retrieve `get_statement_revision(file_id, revision, offset: 0)` and continue
+   with each returned `next_offset` until null. Check every source record, not
+   just the summary. `export_statement_csv` provides the full CSV through a
+   private five-minute download URL and optional inline content. Fetch it with a
+   capable host, compare all records and material fields, and give the user the
+   requested artifact. Record pagination/download failures as incomplete.
+
+Reimporting with a new key creates a separate evidence document. This path does
+not deduplicate or supersede financial postings. Existing evidence is immutable;
+a correction needs a new reviewed import. Do not invent a row-edit tool. Continue
+with the canonical route only for a separately authorized financial import of
+supported account treatment, after checking overlap with existing events.
+
 ## Small inline canonical CSV
 
 For CSV text up to the live inline limit (currently 8,000 UTF-8 bytes), read
@@ -96,7 +146,7 @@ before retrying. Do not replay the old proposal blindly.
 After a confirmed change, rerun canonical analysis and compare before/after gains,
 tax and carry-forward basis, including later affected years where supported.
 State zero monetary change explicitly if verified. An expected zero change is not
-a verified post-change result. Formal evidence attachment/verification and frozen
+a verified post-change result. Verification of supplied source locators and frozen
 comparison APIs require supported backend capabilities; do not pretend they
 exist or label agent review as verification by Skatteverket.
 
