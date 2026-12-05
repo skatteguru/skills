@@ -51,10 +51,12 @@ You do not need to mention Skatteguru or the skill name:
 > I have many broker statements for 2025. Help me review my K4 calculation and save
 > the SRU files and a PDF audit report. Submit to Skatteverket only after I approve.
 
-> Extract this scanned brokerage statement into CSV, show which rows Skatteguru can
-> import, and upload the verified trades to my connected account.
+> Extract this scanned brokerage statement into complete CSV and retain all rows as
+> evidence where my connected server supports it. Show any separate supported trade
+> import for review.
 
-See the [statement extraction workflow](skills/swedish-k4-tax/references/statement-pdf.md) for PDF and OCR support and the limits of the trade format.
+See the [statement extraction workflow](skills/swedish-k4-tax/references/statement-pdf.md) for PDF/OCR support, statement evidence tools when discoverable, and the limits of
+the separate trade format.
 
 You can also invoke `$swedish-k4-tax` explicitly if your host supports it.
 
