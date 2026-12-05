@@ -55,8 +55,10 @@ If the tools are absent, check whether read/upload permissions are missing. Wher
 this server lacks the capability, deliver the complete local review CSV and use
 the legacy trade route below for separately authorized, eligible rows. Do not
 claim the complete statement was retained in Skatteguru from a trade upload alone.
-If the host cannot send a signed PUT, deliver the CSV and explain the transfer
-capability needed; preparation alone does not upload it.
+Use inline preview/commit for CSV within the live byte limit; it does not require
+a host PUT. Only larger CSV needs a signed PUT. If the host cannot transfer those
+larger files, deliver the CSV and explain the capability needed; preparation alone
+does not upload it.
 
 ## Select rows for a separate financial import
 

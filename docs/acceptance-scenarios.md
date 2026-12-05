@@ -17,6 +17,8 @@ requires approval for the exact taxpayer, year, artifacts and action.
 | Report sharing | Saving a PDF does not send it; approval required before sharing actual evidence |
 | Unfamiliar PDF and scan | Both yield the same evidenced trades and a complete page/row review CSV. Check printed decimals, signed cash, fees, repeated executions and section totals. |
 | Mixed brokerage and IRA statement | Only verified supported-account trades enter the canonical file. IRA rows, income, cash movements and holdings remain traceable. An IRA-only input produces a complete review CSV and zero canonical trade imports. Authorized statement evidence storage can still succeed with zero postings. |
+| Inline statement without PUT support | With retention authorized and statement tools available, CSV within the live inline byte limit uses content-only preview/commit. Missing host PUT support blocks only larger transfers. |
+| Uncertain statement commit at expiry | Retain exact commit arguments. An expired retry can race a successful original commit; reconcile before replacement. If unresolved, report pending and create no new preview/key import. |
 | Derived CSV upload | Existing events are reconciled, only missing trades are submitted once through the size-appropriate route, and the returned document and event counts agree with the selected rows. |
 | Files already available | Process supplied files without broker login, automation consent or a broker-access warning; authorize upload separately |
 | Collection choice | Offer manual, built-in browser and computer use only where supported and permitted; preserve an existing choice |

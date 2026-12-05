@@ -76,13 +76,20 @@ no new preview, upload or commit is needed for a read-only request.
    15 minutes; the staging descriptor lasts one hour.
 3. For the authorized evidence import, call `commit_statement_import` with the
    exact `preview_id`, `revision`, a stable `idempotency_key`, and `confirmed: true`.
-   Save the returned file ID and revision. Verify `postings: 0`, unresolved accounts
-   and `filing_ready: false`. These are successful evidence-only results.
-4. After an uncertain commit, retry the same key and arguments. A successful
-   commit remains retryable after preview expiry. `statement_preview_expired`
-   requires a new preview; `statement_staging_expired` requires a new staging ID
-   and transfer. An idempotency conflict needs reconciliation, not a changed key
-   to force the same request through. Use a new key for an intentional new preview.
+   Save those arguments before sending so an interrupted request can be retried
+   exactly. Save the returned file ID and revision. Verify `postings: 0`, unresolved
+   accounts and `filing_ready: false`. These are successful evidence-only results.
+4. After an uncertain commit, retry the same key and arguments, even after
+   preview expiry. `statement_preview_expired` does not prove that the original
+   request failed: an earlier invocation may still publish. Use bounded exact
+   retries and inspect current owned documents to reconcile the outcome before
+   replacing the preview or key. If it remains unknown, keep the original arguments
+   and report the import as pending; do not create a replacement. An idempotency
+   conflict also needs reconciliation. When no commit was attempted,
+   `statement_preview_expired` needs a new preview; `statement_staging_expired`
+   needs a new staging ID and transfer.
+   Use a new key for an intentional new import only after prior uncertainty is
+   resolved.
 5. Retrieve `get_statement_revision(file_id, revision, offset: 0)` and continue
    with each returned `next_offset` until null. Check every source record, not
    just the summary. `export_statement_csv` provides the full CSV through a
