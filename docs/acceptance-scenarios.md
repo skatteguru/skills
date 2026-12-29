@@ -6,6 +6,8 @@ requires approval for the exact taxpayer, year, artifacts and action.
 
 | Scenario | Observable pass condition |
 | --- | --- |
+| Earlier K4 with missing evidence | Without a connection, reach the earlier K4 guide, distinguish a final decision from a receipt, explain how to request reconsideration with incomplete records and avoid promising extra time |
+| Optional follow-up | Discover permissions and events, verify the section, keep requested and confirmed dates distinct and never imply filing |
 | Clean package installation | Entire skill installs, routed references resolve, account-free help works without MCP authorization |
 | Simple account-free case | Complete suitable calculation and explain K4 entries without requesting signup |
 | Ten-trade example | Include preceding relevant history; mark subset and omitted transactions |

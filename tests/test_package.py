@@ -36,6 +36,20 @@ class PackageTests(unittest.TestCase):
         shutil.copytree(REPO / ".github", self.root / ".github")
         self.package = validate(self.root)
 
+    def test_earlier_k4_guidance_is_reachable_without_a_connection(self) -> None:
+        archive_path = build(self.root, self.root / "dist")
+        with zipfile.ZipFile(archive_path) as archive:
+
+            def read(name: str) -> str:
+                return archive.read(f"{SKILL_NAME}/{name}").decode("utf-8")
+
+            self.assertIn("](references/earlier-k4.md)", read("SKILL.md"))
+            self.assertIn("](earlier-k4.md)", read("references/account-free.md"))
+            self.assertIn("](earlier-k4.md)", read("references/mcp-review.md"))
+            guide = read("references/earlier-k4.md")
+            self.assertIn("pågående ärende", guide)
+            self.assertIn("https://www.skatteverket.se/", guide)
+
     def test_build_reproducible_complete_package_and_runnable_helpers(self) -> None:
         first = build(self.root, self.root / "dist")
         second = build(self.root, self.root / "another")

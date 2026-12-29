@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4
+
+- Explain how to review a prior K4 and find the official reconsideration route
+  when evidence is incomplete. Check the connected server's capabilities
+  before offering to record any follow-up. Live filing and account workflows
+  have not been tested for this documentation change.
+
 ## 0.1.3
 
 - Keep small statement imports available without host PUT support, and reconcile uncertain commits before replacing an expired preview or idempotency key.
