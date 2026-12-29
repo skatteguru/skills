@@ -7,6 +7,9 @@ login can still be needed to collect the user's originals. Explain which work is
 local and which enters information into an external website; a browser calculator
 is not an offline calculation.
 
+For a prior return or missing supporting documents, use the
+[earlier K4 guide](earlier-k4.md) to check the decision and filing route.
+
 ## Assess scope before suggesting an account
 
 Establish income year, taxable account type, instruments, relevant records and

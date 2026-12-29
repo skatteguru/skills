@@ -42,9 +42,9 @@ trades can suit account-free help, but completeness and complexity matter more
 than count. Ten is neither a hard limit nor a reason to omit required history.
 
 - No account, selected examples or choosing a route: [account-free help and onboarding](references/account-free.md).
-- Earlier K4 or missing evidence: check whether a final tax decision exists and
-  follow [Skatteverket’s instructions](https://www.skatteverket.se/privat/deklaration/sahardeklarerardu/andraomprovaelleroverklagadindeklaration.4.5dc1d8b31903014b1bfdf4.html).
-  Offer [connected review](references/mcp-review.md#review-an-earlier-k4) only if requested.
+- Earlier K4 or missing evidence: use the [earlier K4 guide](references/earlier-k4.md)
+  with or without an account. Follow the [connected review steps](references/mcp-review.md#review-an-earlier-k4)
+  only if the user chooses a connection.
 - User chooses connected features: [setup](references/setup.md).
 - Choose manual downloads, built-in browsing or computer use, and check broker
   policies before automated access: [browser preflight](references/browser.md).
