@@ -37,6 +37,11 @@ A `SHA256SUMS` file is available alongside it.
 Installation does not require a Skatteguru account or MCP connection. Connect
 only if you choose account features, following the [connection guide](skills/swedish-k4-tax/references/setup.md).
 
+For an earlier K4, you can ask about [Skatteverket’s correction process](https://www.skatteverket.se/privat/deklaration/sahardeklarerardu/andraomprovaelleroverklagadindeklaration.4.5dc1d8b31903014b1bfdf4.html)
+without connecting an account. If you choose a connection, check which
+[review tools](skills/swedish-k4-tax/references/mcp-review.md) are available.
+Recording progress does not submit anything to Skatteverket.
+
 ## Example requests
 
 You do not need to mention Skatteguru or the skill name:

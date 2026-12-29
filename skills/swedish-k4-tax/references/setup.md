@@ -29,6 +29,13 @@ and tax reads; deletion requires `documents:delete`. Missing tools may reflect
 scopes or deployment version. Inspect available schemas before promising a write.
 Reconnect for required permissions; do not change endpoints to mask errors.
 
+For [an earlier K4](mcp-review.md#review-an-earlier-k4), start with
+`documents:read tax:read` if the user chooses a connected review. If the
+server offers progress updates and the user wants them, request the additional
+`amendments:write` permission explicitly during registration and authorization.
+Check consent and the available event schema before each update. This permission
+does not authorize exporting, signing or filing.
+
 For 401 reauthenticate the same connection. For 403 distinguish scope from product
 access. Respect 429/retry guidance. Report persistent errors without secrets.
 Browser login to Skatteguru and its MCP OAuth grant are separate sessions.

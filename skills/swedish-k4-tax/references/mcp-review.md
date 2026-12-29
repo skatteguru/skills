@@ -3,6 +3,44 @@
 Discover actual tools, schemas, scopes and environment first. Names below are
 unprefixed examples of the known surface, not promises about a connection.
 
+## Review an earlier K4
+
+Check the income year and the latest final tax decision. A receipt shows
+delivery. Check the decision to see what Skatteverket assessed. Before the
+decision, the taxpayer can usually correct and resubmit the return. After
+the decision, follow [Skatteverket’s reconsideration instructions](https://www.skatteverket.se/privat/deklaration/sahardeklarerardu/andraomprovaelleroverklagadindeklaration.4.5dc1d8b31903014b1bfdf4.html).
+
+For an earlier year, the taxpayer can use
+[Skatteverket’s form](https://www.skatteverket.se/omoss/kontaktaoss/mejlaoss/stallenfragaellerlamnaettsvar.4.71004e4c133e23bf6db8000110925.html) and choose
+**pågående ärende**. If records are missing, explain the decision, income
+year, transactions, requested changes and reasons in a timely written request.
+Add identity and contact details directly at Skatteverket. Attach available
+evidence, ask when to supply the rest and keep the receipt. Extra time is
+not automatic. A general enquiry may leave issues outside the request.
+
+If the user chooses a connection, check the live schemas first.
+
+1. If available, use `get_amendment_overview` for ordinary receipt deadlines
+   and official guidance. Check late decisions with Skatteverket. For a saved
+   review, use `get_filing_history` to verify the selected K4 section, revision
+   and user-reported progress. Missing tools or paid access need not delay
+   contacting Skatteverket.
+2. If available, use `compare_tax_return` and `preview_amendment` for the
+   selected year and revision. Respect blockers. For `prepare_amendment_packet`,
+   check export permission and obtain explicit confirmation of the current
+   preview. Keep the completion checklist separate from the Swedish draft.
+3. Only after the user confirms an action they took, check the permissions in
+   [setup](setup.md) and the events offered by `record_amendment_event`.
+   Confirm the section, then use `tax_year`, current `revision`, `confirmed: true`,
+   a new UUID `idempotency_key` and the matching `event`. For a retry, repeat
+   identical inputs. Reload history after changes.
+
+When supported, `supplement_requested` records the date the user asked for
+and `supplement_confirmed` the date Skatteverket gave them. Include
+`supplement_date` as YYYY-MM-DD for those events. Omit the date for
+`evidence_sent`. Neither date extends the ordinary deadline. These tools
+cannot send a request or evidence to Skatteverket.
+
 ## Inspect the account
 
 Use `search_documents`/`list_documents` to establish relevant existing imports.
