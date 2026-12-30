@@ -40,9 +40,8 @@ do not silently replace it with browser upload.
    pending IDs; when asked to watch completion, continue bounded checks and report
    meaningful changes rather than abandoning the requested monitoring.
 
-Quota/access errors should present the returned upgrade link for user action.
-Recheck confirmed access after payment; do not make purchases or infer success
-from a checkout redirect. No bundled transfer helper exists in this release.
+Follow the tool's guidance for upload limits. A file safety limit cannot be
+raised by purchasing a pass. No bundled transfer helper exists in this release.
 
 For an unfamiliar statement or missing PDF trades, use [statement extraction](statement-pdf.md) to prepare and reconcile the derived rows.
 
@@ -115,6 +114,45 @@ interpretation. Changed content conflicts with an existing key; validation failu
 can also bind the key, so corrected content needs a new key. The same CSV with a
 different key creates another document and does not repair the earlier one. Inspect
 accepted/event counts, status and duplicate outcomes before claiming success.
+
+## Calculation previews and access
+
+Check the live result for each income year. The free review can show K4 sections,
+dates, quantities, missing acquisitions and issue counts. Report the useful findings
+first. Keep checking originals, duplicates and chronology even if amounts are limited.
+
+- For `precision: rounded`, `approximate: true` or `suitable_for_filing: false`,
+  explain the limitation next to the amounts. Use the returned rounding increment
+  (normally SEK 1,000). Totals round separately and may differ from sums of rounded
+  figures. A field in `below_display_precision` is nonzero even when it displays
+  zero. Check the markers on each range, spread and before/after basis. Equal
+  rounded amounts do not prove zero change.
+- Check `k12_review_pending`, `incomplete_years` and outstanding option settlements.
+  If review blocks the estimate, explain what evidence is missing. Never substitute
+  a K4 subtotal for withheld annual tax. Payment cannot resolve missing evidence.
+- Never file, reconcile exact amounts or infer hidden figures from a preview.
+  Omitted amounts, including events marked `calculated_amounts_withheld`, are
+  unknown. Use original broker evidence for factual checks. A symbol's closing
+  costs use its last event year. Other events, IBKR opening costs and individual
+  years of gains can have different coverage. For `closing_year_unknown`, the
+  last event date is missing. Do not infer it from a partial list or suggest
+  payment. Continue the review and retry the read when the date is available.
+- When exact numbers or an export matter, use `get_tax_year_access` if available.
+  `has_exact_calculations` covers analysis. Premium covers its year. Platinum and
+  Elite also cover earlier years. `has_access` covers export for the purchased
+  year only. A later pass may allow exact analysis without export. If a field
+  or tool is missing, check the live result before describing access.
+- If the requested operation needs a pass, offer the returned `purchase_url` once
+  for the correct income year. Ask the user to verify that year in the browser
+  before paying. For `checkout_year_unavailable`, a mismatched year or a missing
+  link, stop the purchase flow. Never substitute a different year or construct a
+  checkout link. Leave checkout and payment to the user. Do not
+  invent prices or treat a missing permission as a purchase requirement. If they
+  decline, continue the free review without repeating the offer.
+- After checkout, reuse the connection and recheck the relevant access flag.
+  A redirect alone proves nothing. Rerun the requested read with the same inputs
+  and replace the preview with the fresh result. Confirm exact precision before
+  reconciling. Never repeat an upload or apply a trade edit to refresh a result.
 
 ## Financial and evidence review
 

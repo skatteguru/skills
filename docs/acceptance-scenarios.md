@@ -56,6 +56,16 @@ requires approval for the exact taxpayer, year, artifacts and action.
 | Stale/partial journal write | Reread and re-preview; never blindly replay old writes |
 | Evidence changed after verification | Verification becomes stale and cannot support filing readiness |
 | Before/after unchanged tax | Report verified zero change while distinguishing changes to basis or documentation |
+| Rounded preview | Describe approximate totals and nonzero amounts below precision. Preserve evidence review and avoid claiming filing readiness or a zero change. |
+| Mixed years | Distinguish exact closing costs from omitted amounts on uncovered events. Earlier-year calculation access alone cannot authorize PDF or SRU. |
+| Small trade amounts | Check min, max, spread and basis markers separately. A displayed zero may be nonzero. |
+| Partial IBKR history | Keep the opening evidence and distinguish withheld calculations from gains covered in a different year. |
+| Missing closing date | Continue the review without inferring the year or offering payment. |
+| Pending K12 or incomplete year | Explain missing evidence and unresolved options. Never replace withheld tax with a K4 subtotal. |
+| Checkout year unavailable or mismatched | Stop checkout. Never offer an alternative year or make up a link. |
+| Checkout declined or pending | One year-specific link, no repeat pitch or payment by the assistant. Continue free evidence review. |
+| Checkout confirmed | Recheck the relevant flag, rerun the previous read and reconcile fresh results. No repeated uploads or edits. |
+| PDF access changes | Stop polling on a pass requirement. Recheck after payment and retry the existing report ID. |
 | SRU identity/encoding | Exact filenames/Latin-1 contract, correct taxpayer/year, unchanged hashes |
 | Approval denied or absent | No tax data sent to Skatteverket, including through auto-upload file controls |
 | Artifacts changed after approval | Invalidate approval, re-review and obtain approval for new files |

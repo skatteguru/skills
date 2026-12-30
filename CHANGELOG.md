@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.4
+
+- Explain rounded MCP previews and omitted event amounts. Keep evidence review
+  available and exclude previews from filing.
+- Distinguish calculation coverage from year-specific SRU and PDF access. Recheck
+  access after browser checkout and resume the original request.
+- Explain pending reviews and small trade amounts. Skip checkout when the
+  requested year is unavailable or the closing year is unknown.
+
 ## 0.1.3
 
 - Keep small statement imports available without host PUT support, and reconcile uncertain commits before replacing an expired preview or idempotency key.

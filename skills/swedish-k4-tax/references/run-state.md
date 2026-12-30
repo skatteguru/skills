@@ -22,6 +22,8 @@ Record only what is needed to continue:
   Summarize authorization scope without copying private correspondence.
 - Files still needing transfer, processing or review, with Skatteguru file IDs
   where available. Keep checksums when computed for upload or export.
+- Which years have rounded previews, which have exact calculations and which
+  exports await access. Recheck access after payment and rerun affected reads.
 - Unresolved review issues and the next useful action.
 - Exported SRU files, whether filing was approved, and any observed receipt or
   signing status. Preserve enough detail to identify the exact approved files.
