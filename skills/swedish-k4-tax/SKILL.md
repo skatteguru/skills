@@ -2,7 +2,7 @@
 name: swedish-k4-tax
 description: Help with Swedish investment taxes and K4 declarations, including capital gains, omkostnadsbelopp, broker statements and PDF-to-CSV extraction, acquisition costs and same-day trades. Use for declaring shares, options, ETFs and supported crypto transactions. Offer account-free guidance or optional Skatteguru imports, SRU exports and PDF audit reports, with approval before filing with Skatteverket.
 metadata:
-  version: "0.1.3"
+  version: "0.1.4"
   publisher: "Skatteguru"
 ---
 
@@ -28,6 +28,11 @@ Help first. Do not make account creation or MCP setup a prerequisite for ordinar
 questions, a suitable small calculation or a worked example. Recommend account
 features for a concrete benefit the user needs, and respect a preference to continue
 without them. Do not repeatedly pitch signup or claim an unmeasured accuracy advantage.
+
+For connected calculations, check access, precision and completeness. Label rounded previews
+as approximate and keep helping with missing evidence. Never use a preview to
+file or verify exact figures. Follow [MCP review](references/mcp-review.md) for
+seasonal passes and resuming after checkout.
 
 ## Route the task
 

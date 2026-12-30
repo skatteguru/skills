@@ -10,12 +10,22 @@ For the connected route, read [MCP review](mcp-review.md). Confirm income year, 
 and unresolved issues before calling the result ready. Distinguish the supported
 investment/K4 calculation from unrelated parts of the whole declaration.
 
-Use `get_tax_year_access`, then `prepare_tax_export` with the actual required
+Check `get_tax_year_access` for the requested year before either export when
+available. SRU and single-year PDF require `access.can_export` (legacy
+`has_access`) for that specific year, even when
+`has_exact_calculations` is true. Keep rounded previews out of filing and
+reconcile fresh exact results against the originals before submission.
+
+Use `prepare_tax_export` with the actual required
 identity fields from the live schema. Obtain the user's name and personal number
 only when needed; do not infer them from another person's documents or store them
-in skill files. If access requires a seasonal pass, open the returned purchase URL
-for the user, recheck access afterward, and retry only after confirmation.
+in skill files. For `seasonal_pass_required`, follow the
+[checkout steps](mcp-review.md#calculation-previews-and-access).
 
+For `not_available`, explain the reason. Do not retry with another year or
+request payment. Open all-years PDFs on the website, where the PDF option
+requires Platinum or Elite and the PDF setting in Labs for ordinary users.
+A pass alone does not grant tool permissions.
 Handle `input_required` as unresolved input. For `ready`, save the returned original
 file resources. If the response exposes only structured artifact text, preserve
 its exact content using the contract's ISO-8859-1/Latin-1 encoding; do not silently
@@ -37,6 +47,11 @@ user's language and detail level. Minimal detail contains essential calculation
 support. Ask before selecting full detail or notes, since full reports may include
 detailed journals and original source documents.
 
+For `input_required`, stop polling and explain the returned reason. A year
+unavailable at checkout cannot be unlocked for export by buying another year.
+If preparation or retrieval returns `seasonal_pass_required`, stop polling.
+Follow the checkout steps above. Once access is confirmed, reuse an existing
+report ID for retrieval. Only start a new job if one is needed.
 Poll with the returned report ID and retry guidance. When ready, save the exact
 PDF from its private download URL without forwarding OAuth credentials to storage.
 Request a fresh URL if it expires. Report generation errors and review issues;
