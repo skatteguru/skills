@@ -127,6 +127,9 @@ first. Keep checking originals, duplicates and chronology even if amounts are li
   figures. A field in `below_display_precision` is nonzero even when it displays
   zero. Check the markers on each range, spread and before/after basis. Equal
   rounded amounts do not prove zero change.
+- If `response_truncated` is true, the result may omit the entire K4 and its
+  review flags. Treat the year as unresolved even with exact access. Obtain
+  complete results before reporting annual tax or preparing a filing.
 - Check `k12_review_pending`, `incomplete_years` and outstanding option settlements.
   If review blocks the estimate, explain what evidence is missing. Never substitute
   a K4 subtotal for withheld annual tax. Payment cannot resolve missing evidence.

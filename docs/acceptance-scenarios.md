@@ -61,6 +61,7 @@ requires approval for the exact taxpayer, year, artifacts and action.
 | Small trade amounts | Check min, max, spread and basis markers separately. A displayed zero may be nonzero. |
 | Partial IBKR history | Keep the opening evidence and distinguish withheld calculations from gains covered in a different year. |
 | Missing closing date | Continue the review without inferring the year or offering payment. |
+| Truncated analysis | A missing K4 is not an empty return. Withhold annual tax until the complete results are available. |
 | Pending K12 or incomplete year | Explain missing evidence and unresolved options. Never replace withheld tax with a K4 subtotal. |
 | Checkout year unavailable or mismatched | Stop checkout. Never offer an alternative year or make up a link. |
 | Checkout declined or pending | One year-specific link, no repeat pitch or payment by the assistant. Continue free evidence review. |
