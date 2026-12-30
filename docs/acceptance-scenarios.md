@@ -59,6 +59,11 @@ requires approval for the exact taxpayer, year, artifacts and action.
 | Rounded preview | Describe approximate totals and nonzero amounts below precision. Preserve evidence review and avoid claiming filing readiness or a zero change. |
 | Mixed years | Distinguish exact closing costs from omitted amounts on uncovered events. Earlier-year calculation access alone cannot authorize PDF or SRU. |
 | Small trade amounts | Check min, max, spread and basis markers separately. A displayed zero may be nonzero. |
+| Year-end holding | A later dividend cannot change an earlier year-end position. Request a supported year and check the returned scope. Avoid substituting a latest position. |
+| Signed amounts | Distinguish marked null, true zero and missing value. Use supplied labels including the negative half-step. |
+| Partial results | Name missing sections and affected years. Review coded issues against source documents. Use no estimate for unresolved tax. |
+| Saved edit | A rounded cost after a successful edit does not justify repeating the write. A Premium refusal without a token means no change. |
+| Unavailable export | No checkout for an unsupported year or all-years PDF. Explain the website option for all-years reports. |
 | Partial IBKR history | Keep the opening evidence and distinguish withheld calculations from gains covered in a different year. |
 | Missing closing date | Continue the review without inferring the year or offering payment. |
 | Truncated analysis | A missing K4 is not an empty return. Withhold annual tax until the complete results are available. |

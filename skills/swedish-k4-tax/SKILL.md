@@ -29,7 +29,7 @@ questions, a suitable small calculation or a worked example. Recommend account
 features for a concrete benefit the user needs, and respect a preference to continue
 without them. Do not repeatedly pitch signup or claim an unmeasured accuracy advantage.
 
-For connected calculations, check the result's precision. Label rounded previews
+For connected calculations, check access, precision and completeness. Label rounded previews
 as approximate and keep helping with missing evidence. Never use a preview to
 file or verify exact figures. Follow [MCP review](references/mcp-review.md) for
 seasonal passes and resuming after checkout.

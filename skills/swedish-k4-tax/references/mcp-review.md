@@ -121,12 +121,22 @@ Check the live result for each income year. The free review can show K4 sections
 dates, quantities, missing acquisitions and issue counts. Report the useful findings
 first. Keep checking originals, duplicates and chronology even if amounts are limited.
 
-- For `precision: rounded`, `approximate: true` or `suitable_for_filing: false`,
+- Read `access` when available. Use `access.figures` for precision and
+  `access.message` for the explanation. Check `completeness` and
+  `omitted_sections` separately. Report reasons and affected years. Exact
+  figures can accompany partial history. Check notices and their source
+  documents. A count alone cannot identify the issue.
+- For a rounded result (including older responses with `precision: rounded`,
+  `approximate: true` or `suitable_for_filing: false`),
   explain the limitation next to the amounts. Use the returned rounding increment
   (normally SEK 1,000). Totals round separately and may differ from sums of rounded
-  figures. A field in `below_display_precision` is nonzero even when it displays
-  zero. Check the markers on each range, spread and before/after basis. Equal
-  rounded amounts do not prove zero change.
+  figures. A field in `below_display_precision` is nonzero even when returned
+  as null or displayed as zero on older servers. Use the supplied signed
+  description in `display_labels`. An unmarked null is unknown. Check each
+  range, spread and before/after basis. Equal rounded amounts do not prove
+  zero change. Never derive an omitted average cost from rounded totals.
+  The website can show different precision even for its recommended year.
+  Offer the returned dashboard link for that year when helpful.
 - If `response_truncated` is true, the result may omit the entire K4 and its
   review flags. Treat the year as unresolved even with exact access. Obtain
   complete results before reporting annual tax or preparing a filing.
@@ -135,17 +145,21 @@ first. Keep checking originals, duplicates and chronology even if amounts are li
   a K4 subtotal for withheld annual tax. Payment cannot resolve missing evidence.
 - Never file, reconcile exact amounts or infer hidden figures from a preview.
   Omitted amounts, including events marked `calculated_amounts_withheld`, are
-  unknown. Use original broker evidence for factual checks. A symbol's closing
-  costs use its last event year. Other events, IBKR opening costs and individual
+  unknown. Check dates, quantities and K4 sections against original records.
+  Compare individual proceeds, costs and gains only with complete exact rows.
+  For a year-specific position, pass `tax_year` to `get_symbol_summary` if
+  supported and verify the returned `as_of_year`. If unavailable or mismatched,
+  explain the gap. A call without a year returns the latest position, with
+  costs covered according to the last event year. Other events, IBKR opening costs and individual
   years of gains can have different coverage. For `closing_year_unknown`, the
   last event date is missing. Do not infer it from a partial list or suggest
   payment. Continue the review and retry the read when the date is available.
 - When exact numbers or an export matter, use `get_tax_year_access` if available.
-  `has_exact_calculations` covers analysis. Premium covers its year. Platinum and
-  Elite also cover earlier years. `has_access` covers export for the purchased
+  Use `access.has_exact_calculations` or the legacy `has_exact_calculations` for analysis. Premium covers its year. Platinum and
+  Elite also cover earlier years. `access.can_export` (legacy `has_access`) covers export for the purchased
   year only. A later pass may allow exact analysis without export. If a field
   or tool is missing, check the live result before describing access.
-- If the requested operation needs a pass, offer the returned `purchase_url` once
+- If the requested operation needs a pass, offer `access.purchase_url` (legacy `purchase_url`) once
   for the correct income year. Ask the user to verify that year in the browser
   before paying. For `checkout_year_unavailable`, a mismatched year or a missing
   link, stop the purchase flow. Never substitute a different year or construct a
@@ -188,6 +202,9 @@ requires tax reads, opt-in document-write permission and a matching preview toke
 under the current contract. Honor its confirmation requirements and existing user
 authorization. If linked groups are rejected or the write is not exposed, report
 the correction as unsaved. Do not invent artificial times to force acceptance.
+An `applied` result means the edit was saved even if the cost fields are
+rounded. Never replay the edit to get exact figures. If `requires_premium` is
+true and no preview token was issued, explain that nothing changed.
 If a write partially succeeds, reread current state and obtain a fresh preview
 before retrying. Do not replay the old proposal blindly.
 

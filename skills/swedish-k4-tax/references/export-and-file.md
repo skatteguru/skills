@@ -11,7 +11,8 @@ and unresolved issues before calling the result ready. Distinguish the supported
 investment/K4 calculation from unrelated parts of the whole declaration.
 
 Check `get_tax_year_access` for the requested year before either export when
-available. SRU and PDF require `has_access` for that specific year, even when
+available. SRU and single-year PDF require `access.can_export` (legacy
+`has_access`) for that specific year, even when
 `has_exact_calculations` is true. Keep rounded previews out of filing and
 reconcile fresh exact results against the originals before submission.
 
@@ -21,6 +22,10 @@ only when needed; do not infer them from another person's documents or store the
 in skill files. For `seasonal_pass_required`, follow the
 [checkout steps](mcp-review.md#calculation-previews-and-access).
 
+For `not_available`, explain the reason. Do not retry with another year or
+request payment. Open all-years PDFs on the website, where the PDF option
+requires Platinum or Elite and the PDF setting in Labs for ordinary users.
+A pass alone does not grant tool permissions.
 Handle `input_required` as unresolved input. For `ready`, save the returned original
 file resources. If the response exposes only structured artifact text, preserve
 its exact content using the contract's ISO-8859-1/Latin-1 encoding; do not silently

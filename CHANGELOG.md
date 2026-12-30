@@ -2,6 +2,9 @@
 
 ## 0.1.4
 
+- Request year-end positions where supported. Explain partial histories,
+  unavailable reports and saved edits with rounded costs.
+
 - Explain rounded MCP previews and omitted event amounts. Keep evidence review
   available and exclude previews from filing.
 - Distinguish calculation coverage from year-specific SRU and PDF access. Recheck

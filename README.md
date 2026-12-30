@@ -8,7 +8,9 @@ records and acquisition costs to K4 and approved filing. Start without an accoun
 for straightforward calculations, or connect Skatteguru when its import and review
 features are useful.
 
-Connected reviews can show rounded previews. Exact calculations require a
+Connected reviews can show previews rounded to the nearest SEK 1,000, even
+when the website shows more precise figures. You can still check dates,
+quantities and missing documents. Exact calculations require a
 seasonal pass covering the income year. Platinum and Elite also cover earlier
 years for calculations. SRU and PDF exports require a pass for the specific
 income year. You complete checkout in the browser and can resume the same review.
